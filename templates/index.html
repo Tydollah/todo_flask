@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flask To-Do List</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .completed { text-decoration: line-through; color: gray; }
+        button { margin-left: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Flask To-Do List</h1>
+    <form method="POST">
+        <input type="text" name="task" placeholder="Enter a new task" required>
+        <button type="submit" name="add">Add Task</button>
+    </form>
+
+    <ul>
+        {% for task in tasks %}
+            <li class="{{ 'completed' if task.completed else '' }}">
+                {{ task.task }}
+                <form method="POST" style="display:inline;">
+                    <button type="submit" name="complete" value="{{ loop.index0 }}">
+                        {% if task.completed %}Undo{% else %}Complete{% endif %}
+                    </button>
+                    <button type="submit" name="delete" value="{{ loop.index0 }}">Delete</button>
+                </form>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
